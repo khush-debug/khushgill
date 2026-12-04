@@ -788,4 +788,30 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   initInteractiveMacbooks();
 
+  // ==========================================
+  // 11. FIRST PAGE STOMP TEXT ANIMATION
+  // Triggers weighty staggered stomp entrance when hero text enters viewport
+  // ==========================================
+  function initStompText() {
+    const groups = document.querySelectorAll('[data-stomp-group]');
+    if (!groups.length) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      groups.forEach((g) => g.classList.add('is-stomped'));
+      return;
+    }
+
+    const stompObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-stomped');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -24px 0px' });
+
+    groups.forEach((g) => stompObserver.observe(g));
+  }
+  initStompText();
+
 });

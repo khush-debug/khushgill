@@ -203,85 +203,96 @@
         <div class="w-full px-6 md:px-10 lg:px-12">
 
         <!-- Value Proposition Headline & Action Row -->
-        <div class="mt-8 md:mt-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6 lg:gap-6 xl:gap-8">
+        <div class="stomp-group" data-stomp-group>
+          <div class="mt-8 md:mt-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6 lg:gap-6 xl:gap-8">
 
-          <!-- Headline: Websites, graphics & identities. -->
-          <div class="shrink-0">
-            <h1
-              class="font-serif font-medium text-3xl sm:text-4xl md:text-4xl lg:text-[42px] xl:text-[46px] leading-[1.08] tracking-[-0.02em] text-[#202522]">
-              <span>Websites, </span><span class="italic text-[#176B5B] font-normal">graphics</span><span> &amp; identities.</span>
-            </h1>
+            <!-- Headline: Websites, graphics & identities. -->
+            <div class="shrink-0">
+              <h1
+                class="font-serif font-medium text-3xl sm:text-4xl md:text-4xl lg:text-[42px] xl:text-[46px] leading-[1.08] tracking-[-0.02em] text-[#202522]">
+                <span class="stomp-item stomp-word" style="--stomp-delay: 0ms;">Websites,</span>
+                <span class="stomp-item stomp-word italic text-[#176B5B] font-normal" style="--stomp-delay: 110ms;">graphics</span>
+                <span class="stomp-item stomp-word" style="--stomp-delay: 220ms;">&amp; identities.</span>
+              </h1>
+            </div>
+
+            <!-- Middle divider & subtitle -->
+            <div class="hidden xl:block w-[1px] h-10 bg-[#DADDD7] shrink-0"></div>
+
+            <p class="stomp-item font-sans text-xs sm:text-sm md:text-base text-[#595F5B] leading-relaxed max-w-xs md:max-w-sm font-normal"
+              style="--stomp-delay: 340ms;">
+              Design and frontend development for businesses and creators.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="stomp-item flex items-center gap-3 shrink-0" style="--stomp-delay: 420ms;">
+              <a href="#work"
+                class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-lg bg-[#176B5B] hover:bg-[#105044] text-white font-sans font-medium text-xs sm:text-sm transition-all shadow-xs">
+                <span>View my work</span>
+                <span>↗</span>
+              </a>
+              <a href="#contact"
+                class="inline-flex items-center px-4 sm:px-5 py-2.5 rounded-lg border border-[#202522]/30 hover:border-[#202522] hover:bg-[#F0EFEB] text-[#202522] font-sans font-medium text-xs sm:text-sm transition-all">
+                <span>Start a project</span>
+              </a>
+            </div>
+
           </div>
 
-          <!-- Middle divider & subtitle -->
-          <div class="hidden xl:block w-[1px] h-10 bg-[#DADDD7] shrink-0"></div>
+          <!-- 4-Column Service Strip -->
+          <div
+            class="mt-8 md:mt-10 border-y border-[#DADDD7] grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#DADDD7]">
+            <div class="stomp-item py-4 px-4 flex items-center justify-center gap-2.5 text-[#202522]"
+              style="--stomp-delay: 500ms;">
+              <svg class="w-4 h-4 text-[#176B5B] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8"
+                viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <path d="M8 21h8M12 17v4" />
+              </svg>
+              <span class="font-sans text-xs sm:text-sm font-medium">Website Design</span>
+            </div>
 
-          <p class="font-sans text-xs sm:text-sm md:text-base text-[#595F5B] leading-relaxed max-w-xs md:max-w-sm font-normal">
-            Design and frontend development for businesses and creators.
-          </p>
+            <div class="stomp-item py-4 px-4 flex items-center justify-center gap-2.5 text-[#202522]"
+              style="--stomp-delay: 580ms;">
+              <svg class="w-4 h-4 text-[#176B5B] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8"
+                viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6M14.5 4l-5 16" />
+              </svg>
+              <span class="font-sans text-xs sm:text-sm font-medium">Web Development</span>
+            </div>
 
-          <!-- Action Buttons -->
-          <div class="flex items-center gap-3 shrink-0">
-            <a href="#work"
-              class="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2.5 rounded-lg bg-[#176B5B] hover:bg-[#105044] text-white font-sans font-medium text-xs sm:text-sm transition-all shadow-xs">
-              <span>View my work</span>
-              <span>↗</span>
-            </a>
-            <a href="#contact"
-              class="inline-flex items-center px-4 sm:px-5 py-2.5 rounded-lg border border-[#202522]/30 hover:border-[#202522] hover:bg-[#F0EFEB] text-[#202522] font-sans font-medium text-xs sm:text-sm transition-all">
-              <span>Start a project</span>
-            </a>
-          </div>
+            <div class="stomp-item py-4 px-4 flex items-center justify-center gap-2.5 text-[#202522]"
+              style="--stomp-delay: 660ms;">
+              <svg class="w-4 h-4 text-[#176B5B] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8"
+                viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l7-7 3 3-7 7-3-3z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
+              </svg>
+              <span class="font-sans text-xs sm:text-sm font-medium">Graphic Design</span>
+            </div>
 
-        </div>
-
-        <!-- 4-Column Service Strip -->
-        <div
-          class="mt-8 md:mt-10 border-y border-[#DADDD7] grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-[#DADDD7]">
-          <div class="py-4 px-4 flex items-center justify-center gap-2.5 text-[#202522]">
-            <svg class="w-4 h-4 text-[#176B5B] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8"
-              viewBox="0 0 24 24" aria-hidden="true">
-              <rect x="2" y="3" width="20" height="14" rx="2" />
-              <path d="M8 21h8M12 17v4" />
-            </svg>
-            <span class="font-sans text-xs sm:text-sm font-medium">Website Design</span>
-          </div>
-
-          <div class="py-4 px-4 flex items-center justify-center gap-2.5 text-[#202522]">
-            <svg class="w-4 h-4 text-[#176B5B] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8"
-              viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M16 18l6-6-6-6M8 6l-6 6 6 6M14.5 4l-5 16" />
-            </svg>
-            <span class="font-sans text-xs sm:text-sm font-medium">Web Development</span>
-          </div>
-
-          <div class="py-4 px-4 flex items-center justify-center gap-2.5 text-[#202522]">
-            <svg class="w-4 h-4 text-[#176B5B] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8"
-              viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l7-7 3 3-7 7-3-3z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
-            </svg>
-            <span class="font-sans text-xs sm:text-sm font-medium">Graphic Design</span>
-          </div>
-
-          <div class="py-4 px-4 flex items-center justify-center gap-2.5 text-[#202522]">
-            <svg class="w-4 h-4 text-[#176B5B] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8"
-              viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-            </svg>
-            <span class="font-sans text-xs sm:text-sm font-medium">Brand Identity</span>
+            <div class="stomp-item py-4 px-4 flex items-center justify-center gap-2.5 text-[#202522]"
+              style="--stomp-delay: 740ms;">
+              <svg class="w-4 h-4 text-[#176B5B] shrink-0" fill="none" stroke="currentColor" stroke-width="1.8"
+                viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round"
+                  d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+              </svg>
+              <span class="font-sans text-xs sm:text-sm font-medium">Brand Identity</span>
+            </div>
           </div>
         </div>
 
         <!-- Bottom Row: Selected work Preview Cards -->
         <div class="mt-10 md:mt-12">
-          <div class="flex items-baseline justify-between mb-5">
-            <h2 class="font-serif font-medium text-2xl sm:text-3xl text-[#202522] tracking-tight">
+          <div class="stomp-group flex items-baseline justify-between mb-5" data-stomp-group>
+            <h2 class="stomp-item font-serif font-medium text-2xl sm:text-3xl text-[#202522] tracking-tight"
+              style="--stomp-delay: 0ms;">
               Projects
             </h2>
             <a href="#work"
-              class="inline-flex items-center gap-1.5 font-sans text-xs sm:text-sm font-medium text-[#176B5B] hover:text-[#105044] transition-colors group">
+              class="stomp-item inline-flex items-center gap-1.5 font-sans text-xs sm:text-sm font-medium text-[#176B5B] hover:text-[#105044] transition-colors group"
+              style="--stomp-delay: 120ms;">
               <span>Explore projects</span>
               <span class="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
             </a>

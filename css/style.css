@@ -440,6 +440,50 @@ body {
   transform: translateY(0);
 }
 
+/* --- Stomp Typography Entrance (First Page Editorial Text) --- */
+@keyframes stompIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0) scale(1.42);
+  }
+  55% {
+    opacity: 1;
+    transform: translate3d(0, 2px, 0) scale(0.96);
+  }
+  80% {
+    opacity: 1;
+    transform: translate3d(0, -1px, 0) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.stomp-item {
+  opacity: 0;
+  transform: translate3d(0, -18px, 0) scale(1.42);
+  transform-origin: center bottom;
+}
+
+.stomp-word {
+  display: inline-block;
+}
+
+.stomp-group.is-stomped .stomp-item {
+  animation: stompIn 0.58s cubic-bezier(0.22, 1, 0.36, 1) var(--stomp-delay, 0ms) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stomp-item {
+    opacity: 1;
+    transform: none;
+  }
+  .stomp-group.is-stomped .stomp-item {
+    animation: none;
+  }
+}
+
 /* Toast Notification */
 #toast {
   position: fixed;
