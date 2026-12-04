@@ -40,7 +40,7 @@
 html {
   color-scheme: light;
   background-color: var(--bg-main);
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
 }
 
@@ -73,7 +73,7 @@ body {
   background-color: var(--bg-main);
   color: var(--text-charcoal);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
   position: relative;
   min-height: 100vh;
@@ -547,6 +547,21 @@ body {
   z-index: 30;
   background-color: var(--bg-stone);
   isolation: isolate;
+}
+
+/* --- StepStack 5-Step Process Deck --- */
+.step-card-face {
+  container-type: size;
+}
+
+.step-mask-overlay {
+  --step-bg: var(--tint);
+  --step-ink: var(--tint-ink);
+  --step-mute: color-mix(in srgb, var(--tint-ink) 72%, transparent);
+  --step-accent: var(--tint-ink);
+  --step-track: color-mix(in srgb, var(--tint-ink) 28%, transparent);
+  mask-image: radial-gradient(circle at 50% 0%, #000 calc(var(--fill) * 130% - 22%), transparent calc(var(--fill) * 130% - 4%));
+  -webkit-mask-image: radial-gradient(circle at 50% 0%, #000 calc(var(--fill) * 130% - 22%), transparent calc(var(--fill) * 130% - 4%));
 }
 
 #contact {

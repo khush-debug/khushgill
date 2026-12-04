@@ -814,4 +814,268 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   initStompText();
 
+  // ==========================================
+  // 12. INLINE STEPSTACK 5-STEP PROCESS DECK
+  // Understand · Plan · Create · Review · Deliver
+  // ==========================================
+  function initStepStack() {
+    const sec = document.getElementById('process-stack');
+    const pane = document.getElementById('step-stack-panel');
+    if (!sec || !pane) return;
+
+    const deck = pane.querySelector('[data-deck]');
+    const band = pane.querySelector('[data-band]');
+    const unit = pane.querySelector('[data-unit]');
+    const stepLabel = document.getElementById('active-step-label');
+    if (!deck) return;
+
+    const ITEMS = [
+      { title: 'Understand', line: 'Aligning on your business goals, audience, and project direction.' },
+      { title: 'Plan', line: 'Mapping out page structure, milestones, and clear delivery timelines.' },
+      { title: 'Create', line: 'Designing clean layouts and building responsive interfaces.' },
+      { title: 'Review', line: 'Testing across screen sizes and refining every detail with your feedback.' },
+      { title: 'Deliver', line: 'Handing over production code, files, and assets ready to launch.' }
+    ];
+
+    const SEG = 16;
+    const CURL = 110;
+    const BOUNCE = 0.5;
+    const ASPECT = 1.12;
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const smooth = (t) => t * t * (3 - 2 * t);
+
+    function buildCardContent(item, i) {
+      const bars = ITEMS.map((_, j) => {
+        const bg = j <= i ? 'var(--step-accent, #176B5B)' : 'var(--step-track, rgba(32,37,34,0.12))';
+        return `<span class="h-[1.1cqw] flex-1 rounded-full" style="background: ${bg};"></span>`;
+      }).join('');
+
+      return `
+        <div class="step-card-face h-full w-full bg-[var(--step-bg,#FAF9F6)] text-[var(--step-ink,#202522)]">
+          <div class="flex h-full flex-col px-[8cqw] pt-[11cqw] pb-[8cqw]">
+            <span class="text-[30cqw] leading-[0.78] font-light tracking-[-0.07em] text-[var(--step-accent,#176B5B)]">${String(i + 1).padStart(2, '0')}</span>
+            <span class="mt-auto text-[9cqw] leading-[1.02] font-medium tracking-[-0.035em]">${item.title}</span>
+            <span class="mt-[2.5cqw] text-[4.6cqw] leading-[1.35] text-[var(--step-mute,#595F5B)]">${item.line}</span>
+            <span class="mt-[7cqw] flex gap-[1.6cqw]">${bars}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildFaceHTML(contentHTML) {
+      return `
+        <div class="absolute inset-0">${contentHTML}</div>
+        <div class="step-mask-overlay absolute inset-0">${contentHTML}</div>
+        <span class="pointer-events-none absolute inset-0" style="background: linear-gradient(0deg, transparent 35%, #121513); opacity: var(--sh);"></span>
+        <span class="pointer-events-none absolute inset-0 bg-[#121513]" style="opacity: var(--dim);"></span>
+      `;
+    }
+
+    function buildStripTree(faceHTML, k) {
+      const top = 1 - (k + 1) / SEG;
+      const bottom = k / SEG;
+      const pct = (v) => `calc(${(v * 100).toFixed(3)}% - 1px)`;
+      const child = k + 1 < SEG ? buildStripTree(faceHTML, k + 1) : '';
+      const bottomStyle = k === 0 ? '0' : '100%';
+      const heightStyle = k === 0 ? `${100 / SEG}%` : '100%';
+      const transformStyle = k === 0 ? '' : 'transform: rotateX(calc(var(--c) * 1deg));';
+
+      return `
+        <div class="absolute left-0 w-full [transform-style:preserve-3d]"
+             style="bottom: ${bottomStyle}; height: ${heightStyle}; transform-origin: 50% 100%; ${transformStyle}">
+          <div class="absolute left-0 w-full overflow-hidden"
+               style="top: ${-(SEG - 1 - k) * 100}%; height: ${SEG * 100}%; border-radius: var(--radius); clip-path: inset(${pct(top)} 0 ${pct(bottom)} 0);">
+            ${faceHTML}
+          </div>
+          ${child}
+        </div>
+      `;
+    }
+
+    ITEMS.forEach((item, i) => {
+      const contentHTML = buildCardContent(item, i);
+      const faceHTML = buildFaceHTML(contentHTML);
+      const card = document.createElement('div');
+      card.setAttribute('data-step', '');
+      card.className = 'absolute top-0 left-0 will-change-transform [transform-style:preserve-3d]';
+      card.style.visibility = 'hidden';
+      card.style.transformOrigin = '50% 0%';
+      card.innerHTML = `
+        <div class="absolute inset-0 [transform-style:preserve-3d]">
+          ${buildStripTree(faceHTML, 0)}
+        </div>
+        <div class="absolute inset-0 overflow-hidden shadow-[0_30px_60px_-30px_rgba(0,0,0,0.7)]"
+             style="border-radius: var(--radius); visibility: hidden;">
+          ${faceHTML}
+        </div>
+      `;
+      deck.appendChild(card);
+    });
+
+    const els = [...pane.querySelectorAll('[data-step]')];
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const n = els.length;
+    const spring = els.map(() => ({ x: reduced ? 1 : 0, v: 0 }));
+    const lean = { x: 0, v: 0 };
+
+    let raf = 0;
+    let then = performance.now();
+    let clock = 0;
+    let P = -1;
+    let lastP = 0;
+    let W = 0;
+    let H = 0;
+    let size = { w: 0, h: 0 };
+    let unitW = 1;
+    let running = false;
+    let visible = false;
+
+    function layout() {
+      W = pane.clientWidth;
+      H = pane.clientHeight;
+      const w = W < 640 ? Math.min(W * 0.72, 320) : Math.min(W * 0.25, 340, (H * 0.52) / ASPECT);
+      size = { w, h: w * ASPECT };
+      els.forEach((el) => {
+        el.style.width = `${w}px`;
+        el.style.height = `${size.h}px`;
+        el.style.margin = `${-size.h / 2}px 0 0 ${-w / 2}px`;
+      });
+      unitW = unit ? unit.offsetWidth || 1 : 1;
+      if (deck) deck.style.perspective = `${Math.max(800, W * 0.9)}px`;
+    }
+
+    function frame(now) {
+      if (document.hidden || isPageSwipedAway || !visible) {
+        running = false;
+        return;
+      }
+
+      const dt = Math.min(0.05, (now - then) / 1000);
+      then = now;
+      clock += dt;
+
+      const rect = sec.getBoundingClientRect();
+      const target = reduced ? 0.86 : clamp(-rect.top / Math.max(1, rect.height - H));
+      P = P < 0 ? target : P + (target - P) * (1 - Math.exp(-dt * 6));
+      pane.style.setProperty('--p', P.toFixed(4));
+      const speed = (P - lastP) / Math.max(dt, 1e-3);
+      lastP = P;
+
+      const FIRST = 0.07;
+      const LAST = 0.9;
+      const GAP = n > 1 ? (LAST - FIRST) / n : LAST - FIRST;
+      const RISE = Math.min(0.1, GAP * 0.7);
+
+      const k = 110;
+      const c = 2 * Math.sqrt(k) * (1 - BOUNCE * 0.55);
+      const sub = Math.ceil(dt / 0.008);
+
+      els.forEach((_, i) => {
+        const goal = reduced ? 1 : clamp((P - FIRST - i * GAP) / RISE);
+        const s = spring[i];
+        for (let q = 0; q < sub; q++) {
+          const h = dt / sub;
+          s.v += (k * (goal - s.x) - c * s.v) * h;
+          s.x += s.v * h;
+        }
+      });
+
+      const leanGoal = reduced ? 0 : clamp(speed * 26, -1, 1);
+      for (let q = 0; q < sub; q++) {
+        const h = dt / sub;
+        lean.v += (40 * (leanGoal - lean.x) - 2 * Math.sqrt(40) * 0.7 * lean.v) * h;
+        lean.x += lean.v * h;
+      }
+
+      let activeIdx = -1;
+      els.forEach((el, i) => {
+        const x = clamp(spring[i].x, -0.1, 1.15);
+        const up = clamp(x);
+        if (x <= 0.001 && !reduced) {
+          el.style.visibility = 'hidden';
+          return;
+        }
+        el.style.visibility = 'visible';
+        if (up > 0.25) activeIdx = i;
+
+        let over = 0;
+        for (let j = i + 1; j < n; j++) over += clamp(spring[j].x);
+        const back = over;
+        const rest = up * (1 - Math.min(1, back));
+
+        const sway = Math.sin(clock * 0.8 + i * 1.7);
+        const y = (1 - x) * (H / 2 + size.h * 0.95) - back * size.h * 0.075 + sway * 3 * rest;
+        const z = Math.sin(Math.PI * up) * 60;
+        const rx = 12 * (1 - up) + lean.x * 8 * up;
+        const rz = (i % 2 ? 1 : -1) * 7 * Math.pow(1 - up, 1.5) + Math.sin(clock * 0.6 + i * 1.3) * 0.8 * rest;
+        const scale = 1 - back * 0.05;
+        el.style.transform = `translate3d(0, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateX(${rx.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+
+        const bend = reduced ? 0 : CURL * Math.pow(1 - up, 1.4);
+        el.style.setProperty('--c', (bend / (SEG - 1)).toFixed(3));
+        const flat = bend < 0.3;
+        el.children[0].style.visibility = flat ? 'hidden' : '';
+        el.children[1].style.visibility = flat ? '' : 'hidden';
+        el.style.setProperty('--sh', Math.min(0.55, bend / 160).toFixed(3));
+        el.style.setProperty('--dim', Math.min(0.45, back * 0.12).toFixed(3));
+        el.style.setProperty('--fill', (reduced ? 0 : 1 - smooth(clamp((x - 0.45) / 0.5))).toFixed(3));
+      });
+
+      if (stepLabel) {
+        stepLabel.textContent = activeIdx >= 0
+          ? `0${activeIdx + 1} / ${ITEMS[activeIdx].title}`
+          : 'Scroll to Reveal';
+      }
+
+      if (band) {
+        const bx = -(((P * W * 2.4 + clock * 24) % unitW) + unitW);
+        band.style.transform = `translate3d(${bx.toFixed(1)}px, 0, 0)`;
+      }
+
+      if (visible && !reduced && !document.hidden && !isPageSwipedAway) {
+        raf = requestAnimationFrame(frame);
+      } else {
+        running = false;
+      }
+    }
+
+    function wake() {
+      if (running || !visible || document.hidden || isPageSwipedAway) return;
+      running = true;
+      then = performance.now();
+      raf = requestAnimationFrame(frame);
+    }
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver(([e]) => {
+        visible = e.isIntersecting;
+        wake();
+      }, { rootMargin: '100px' });
+      io.observe(sec);
+    } else {
+      visible = true;
+    }
+
+    layout();
+    if (typeof ResizeObserver !== 'undefined') {
+      const ro = new ResizeObserver(() => {
+        layout();
+        wake();
+      });
+      ro.observe(pane);
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        layout();
+        wake();
+      });
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) wake();
+    });
+    wake();
+  }
+  initStepStack();
+
 });
