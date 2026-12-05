@@ -1078,4 +1078,83 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   initStepStack();
 
+  // ==========================================
+  // 13. SCROLL FILL HEADLINE & FLOATING OBJECTS
+  // Word-by-word opacity fill + drifting/rotating objects on scroll
+  // ==========================================
+  function initScrollFillHeadline() {
+    const sec = document.getElementById('scroll-fill-headline');
+    if (!sec) return;
+
+    const words = [...sec.querySelectorAll('[data-sf-word]')];
+    const floaters = [...sec.querySelectorAll('[data-sf-floater]')];
+    const total = words.length;
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduced) {
+      words.forEach((w) => {
+        w.style.color = 'rgba(32, 37, 34, 1)';
+      });
+      return;
+    }
+
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    let isVisible = false;
+    let ticking = false;
+
+    const update = () => {
+      ticking = false;
+      if (document.hidden || isPageSwipedAway) return;
+
+      const rect = sec.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      // Offset equivalent to ["start 80%", "end 45%"]
+      const startTop = vh * 0.8;
+      const endTop = vh * 0.45 - rect.height;
+      const progress = clamp((startTop - rect.top) / Math.max(1, startTop - endTop));
+
+      words.forEach((w, k) => {
+        const start = k / total;
+        const end = (k + 1.5) / total;
+        const t = clamp((progress - start) / Math.max(0.001, end - start));
+        const alpha = 0.16 + t * (1 - 0.16);
+        w.style.color = `rgba(32, 37, 34, ${alpha.toFixed(3)})`;
+      });
+
+      floaters.forEach((img) => {
+        const [d0, d1] = (img.getAttribute('data-drift') || '0,0').split(',').map(Number);
+        const [r0, r1] = (img.getAttribute('data-rotate') || '0,0').split(',').map(Number);
+        const y = d0 + progress * (d1 - d0);
+        const rot = r0 + progress * (r1 - r0);
+        img.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+      });
+    };
+
+    const requestUpdate = () => {
+      if (!isVisible || ticking || document.hidden || isPageSwipedAway) return;
+      ticking = true;
+      requestAnimationFrame(update);
+    };
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver(([entry]) => {
+        isVisible = entry.isIntersecting;
+        if (isVisible) update();
+      }, { rootMargin: '120px 0px' });
+      io.observe(sec);
+    } else {
+      isVisible = true;
+    }
+
+    window.addEventListener('scroll', requestUpdate, { passive: true });
+    if (lenis) {
+      lenis.on('scroll', requestUpdate);
+    }
+    window.addEventListener('resize', () => {
+      if (isVisible) update();
+    }, { passive: true });
+    update();
+  }
+  initScrollFillHeadline();
+
 });
