@@ -175,7 +175,7 @@ body {
   font-weight: 800;
   line-height: 0.85;
   letter-spacing: -0.05em;
-  color: var(--text-charcoal);
+  color: #FAF9F6;
   text-transform: uppercase;
 }
 
@@ -184,7 +184,7 @@ body {
   font-weight: 300;
   margin: 0 3vw;
   transform: translateY(-4px);
-  color: var(--border-soft);
+  color: rgba(42, 168, 143, 0.45);
 }
 
 @media (max-width: 1024px) {
@@ -535,17 +535,25 @@ body {
   opacity: 0.6;
 }
 
+/* --- Charcoal + Deep Teal Radial Glow Surface --- */
+.teal-ambient-bg {
+  background-color: #202522;
+  background-image: radial-gradient(70% 55% at 50% 100%, rgba(23, 107, 91, 0.48) 0%, rgba(23, 107, 91, 0.14) 50%, transparent 82%);
+}
+
 /* --- Section Layering & Stacking Context Isolation --- */
 #work {
   position: relative;
   z-index: 20;
-  background-color: #EFE8DA;
+  background-color: #202522;
+  background-image: radial-gradient(70% 55% at 50% 100%, rgba(23, 107, 91, 0.48) 0%, rgba(23, 107, 91, 0.14) 50%, transparent 82%);
 }
 
 #philosophy {
   position: relative;
   z-index: 30;
-  background-color: var(--bg-stone);
+  background-color: #202522;
+  background-image: radial-gradient(70% 55% at 50% 100%, rgba(23, 107, 91, 0.48) 0%, rgba(23, 107, 91, 0.14) 50%, transparent 82%);
   isolation: isolate;
 }
 
@@ -567,13 +575,15 @@ body {
 #contact {
   position: relative;
   z-index: 30;
-  background-color: var(--bg-stone);
+  background-color: #202522;
+  background-image: radial-gradient(70% 55% at 50% 100%, rgba(23, 107, 91, 0.48) 0%, rgba(23, 107, 91, 0.14) 50%, transparent 82%);
   isolation: isolate;
 }
 
 #footer-reveal-wrapper,
 #footer-curtain {
   background-color: var(--text-charcoal) !important;
+  background-image: radial-gradient(70% 55% at 50% 100%, rgba(23, 107, 91, 0.48) 0%, rgba(23, 107, 91, 0.14) 50%, transparent 82%) !important;
   color: var(--bg-main);
 }
 
