@@ -511,12 +511,12 @@ canvas.gf-sheet-art[data-ready] { opacity: 1; filter: none; }
 }
 @media (min-width: 768px) {
   .folder-carousel-viewport {
-    width: calc(100% + 3rem);
+    width: calc(100% + 2.5rem);
   }
 }
 @media (min-width: 1024px) {
   .folder-carousel-viewport {
-    width: calc(100% + max(4rem, 50vw - 36rem));
+    width: calc(100% + 3rem);
   }
 }
 
