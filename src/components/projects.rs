@@ -652,9 +652,6 @@ pub fn SelectedWorksSection(on_open_case_study: Callback<&'static str>) -> impl 
                                 </span>
                                 " / 04"
                             </span>
-                            <span class="hidden sm:inline-block text-xs font-mono text-[#DADDD7]/55 ml-2">
-                                "Drag or swipe freely"
-                            </span>
                         </div>
 
                         <div class="flex items-center gap-2">
