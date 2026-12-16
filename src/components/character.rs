@@ -34,13 +34,6 @@ pub fn CharacterSpinSection() -> impl IntoView {
                         </div>
 
                         <div class="lg:col-span-7 flex flex-col justify-center min-w-0">
-                            <div class="flex flex-wrap items-center gap-3 mb-2 sm:mb-3">
-                                <span class="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#2AA88F]">
-                                    <span>">"</span>
-                                    <span>"About & Identity"</span>
-                                </span>
-                            </div>
-
                             <h2
                                 id="who-am-i-title"
                                 class="font-serif font-medium text-3xl sm:text-5xl lg:text-[62px] xl:text-[72px] leading-[1.03] tracking-[-0.02em] text-[#FAF9F6]"
