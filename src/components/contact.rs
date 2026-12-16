@@ -181,7 +181,7 @@ pub fn ContactSection(on_copy_email: Callback<()>) -> impl IntoView {
                             <div class="flex items-center gap-4">
                                 <div class="overflow-hidden rounded-xl w-16 h-16 sm:w-20 sm:h-20 shrink-0 border border-white/15 bg-[#105044]/20">
                                     <img
-                                        src="/public/images/khushman.jpg"
+                                        src="/public/images/khushman-portrait.jpg"
                                         alt="Khushman Singh Gill"
                                         class="w-full h-full object-cover"
                                         style="object-position: center 22%;"
