@@ -17,5 +17,5 @@ stage = "post_build"
 command = "sh"
 command_arguments = [
   "-ec",
-  "STAGE=\"${TRUNK_STAGING_DIR:-dist}\"; cargo run --release --no-default-features --features ssr --bin ssg -- \"$STAGE/index.html\"; WOPT=\"$HOME/Library/Caches/dev.trunkrs.trunk/wasm-opt-version_131/bin/wasm-opt\"; if [ -x \"$WOPT\" ]; then for f in \"$STAGE\"/*_bg.wasm; do \"$WOPT\" -Oz --enable-bulk-memory-opt --enable-nontrapping-float-to-int -o \"$f.opt\" \"$f\" && mv \"$f.opt\" \"$f\"; done; fi"
+  "STAGE=\"${TRUNK_STAGING_DIR:-dist}\"; cargo run --release --no-default-features --features ssr --bin ssg -- \"$STAGE/index.html\"; WOPT=\"\"; for c in \"$(command -v wasm-opt 2>/dev/null || true)\" \"$HOME/Library/Caches/dev.trunkrs.trunk/wasm-opt-version_131/bin/wasm-opt\" \"$HOME/.cache/dev.trunkrs.trunk/wasm-opt-version_131/bin/wasm-opt\"; do if [ -n \"$c\" ] && [ -x \"$c\" ]; then WOPT=\"$c\"; break; fi; done; if [ -n \"$WOPT\" ]; then for f in \"$STAGE\"/*_bg.wasm; do \"$WOPT\" -Oz --enable-bulk-memory-opt --enable-nontrapping-float-to-int -o \"$f.opt\" \"$f\" && mv \"$f.opt\" \"$f\"; done; fi"
 ]

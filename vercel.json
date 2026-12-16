@@ -1,7 +1,7 @@
 {
   "cleanUrls": true,
   "framework": null,
-  "buildCommand": "trunk build --release",
+  "buildCommand": "bash scripts/vercel-build.sh",
   "outputDirectory": "dist",
   "headers": [
     {
