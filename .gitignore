@@ -1,0 +1,8 @@
+/target
+/dist
+/.vercel
+.DS_Store
+node_modules/
+.env
+.env.*
+verify_chrome.mjs

@@ -1,0 +1,98 @@
+[package]
+name = "portfolio-rust"
+version = "1.0.0"
+edition = "2021"
+description = "Editorial portfolio for Khushman Singh Gill rebuilt in Rust, Leptos, and WebAssembly."
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "portfolio-rust"
+path = "src/main.rs"
+
+[[bin]]
+name = "ssg"
+path = "src/bin/ssg.rs"
+required-features = ["ssr"]
+
+[features]
+default = []
+csr = ["leptos/csr"]
+hydrate = ["leptos/hydrate"]
+ssr = ["leptos/ssr", "dep:hydration_context"]
+
+[dependencies]
+leptos = "0.7"
+hydration_context = { version = "0.2", optional = true }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+js-sys = "0.3"
+send_wrapper = "0.6"
+
+[dependencies.web-sys]
+version = "0.3"
+features = [
+  "Window",
+  "Document",
+  "Element",
+  "NodeList",
+  "HtmlElement",
+  "HtmlInputElement",
+  "HtmlTextAreaElement",
+  "HtmlButtonElement",
+  "HtmlVideoElement",
+  "HtmlCanvasElement",
+  "HtmlAnchorElement",
+  "HtmlFormElement",
+  "CanvasRenderingContext2d",
+  "ImageData",
+  "WebGlRenderingContext",
+  "WebGlProgram",
+  "WebGlShader",
+  "WebGlBuffer",
+  "WebGlTexture",
+  "WebGlUniformLocation",
+  "DomRect",
+  "DomTokenList",
+  "CssStyleDeclaration",
+  "MediaQueryList",
+  "IntersectionObserver",
+  "IntersectionObserverEntry",
+  "IntersectionObserverInit",
+  "ResizeObserver",
+  "Event",
+  "EventTarget",
+  "MouseEvent",
+  "PointerEvent",
+  "WheelEvent",
+  "TouchEvent",
+  "TouchList",
+  "Touch",
+  "KeyboardEvent",
+  "Navigator",
+  "Clipboard",
+  "Request",
+  "RequestInit",
+  "RequestMode",
+  "Response",
+  "Headers",
+  "ScrollBehavior",
+  "ScrollLogicalPosition",
+  "ScrollIntoViewOptions",
+  "AddEventListenerOptions",
+  "EventListenerOptions",
+  "Selection",
+  "Location",
+  "Performance",
+  "DomMatrixReadOnly",
+  "console",
+]
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
